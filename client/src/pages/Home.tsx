@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { Github, Twitter, Copy, Check } from "lucide-react";
+import { Github, Twitter, Copy, Check, Clipboard } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -79,6 +79,32 @@ export default function Home() {
     }
   };
 
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setSearchInput(text);
+      // Auto-search after pasting
+      setTimeout(() => {
+        if (text.trim()) {
+          const normalizedInput = text.toLowerCase().trim();
+          const found = allAgents.find(
+            (agent) => agent.address.toLowerCase() === normalizedInput
+          );
+
+          if (found) {
+            setResult(found);
+            toast.success(`Agent found! Rank: #${found.rank}`);
+          } else {
+            toast.error("Agent not found in the registry");
+            setResult(null);
+          }
+        }
+      }, 100);
+    } catch {
+      toast.error("Failed to read clipboard");
+    }
+  };
+
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -112,7 +138,7 @@ export default function Home() {
               <Twitter className="w-5 h-5 text-slate-700" />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/Asinhaaa/ritualnetagentchecker"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
@@ -163,6 +189,15 @@ export default function Home() {
                   ) : (
                     "Search"
                   )}
+                </Button>
+                <Button
+                  onClick={handlePaste}
+                  disabled={!dataLoaded}
+                  variant="outline"
+                  className="px-4 border-slate-200 hover:bg-slate-50"
+                  title="Paste from clipboard"
+                >
+                  <Clipboard className="w-4 h-4 text-slate-700" />
                 </Button>
               </div>
             </div>
@@ -275,7 +310,7 @@ export default function Home() {
                   @ramx_ai
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/Asinhaaa/ritualnetagentchecker"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-sm text-slate-700 hover:text-slate-900 transition-colors"
