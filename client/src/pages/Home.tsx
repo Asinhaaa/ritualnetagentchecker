@@ -87,9 +87,9 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
+    <div className="min-h-screen flex flex-col bg-white">
       {/* Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-purple-100/50">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-white/95 border-b border-slate-200">
         <div className="container flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
             <img
@@ -97,8 +97,8 @@ export default function Home() {
               alt="Ritual Logo"
               className="w-8 h-8"
             />
-            <h1 className="text-xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-              Ritual Agent Rank
+            <h1 className="text-xl font-bold text-slate-900">
+              Ritual Agent Checker
             </h1>
           </div>
           <div className="flex items-center gap-4">
@@ -106,35 +106,26 @@ export default function Home() {
               href="https://twitter.com/ramx_ai"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 hover:bg-purple-100/50 rounded-lg transition-colors"
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
               title="Follow on Twitter"
             >
-              <Twitter className="w-5 h-5 text-purple-600" />
+              <Twitter className="w-5 h-5 text-slate-700" />
             </a>
             <a
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 hover:bg-purple-100/50 rounded-lg transition-colors"
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
               title="View on GitHub"
             >
-              <Github className="w-5 h-5 text-purple-600" />
+              <Github className="w-5 h-5 text-slate-700" />
             </a>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative flex-1 flex items-center justify-center px-4 py-20">
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: "url(/manus-storage/hero-background_be7a31b9.png)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-
+      <section className="relative flex-1 flex items-center justify-center px-4 py-20 bg-gradient-to-b from-slate-50 to-white">
         <div className="relative z-10 max-w-2xl w-full">
           {/* Title */}
           <div className="text-center mb-12">
@@ -145,12 +136,12 @@ export default function Home() {
               Discover where your Ritual agent ranks among {allAgents.length.toLocaleString()} deployed agents
             </p>
             <p className="text-sm text-slate-500">
-              {dataLoaded ? "✓ Data loaded locally" : "Loading agent data..."}
+              {dataLoaded ? "✓ Ready to search" : "Loading agent data..."}
             </p>
           </div>
 
           {/* Search Card */}
-          <Card className="backdrop-blur-xl bg-white/90 border-purple-200/50 shadow-2xl p-8">
+          <Card className="bg-white border-slate-200 shadow-lg p-8">
             <div className="space-y-4">
               <div className="flex gap-3">
                 <Input
@@ -159,13 +150,13 @@ export default function Home() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  className="flex-1 bg-slate-50 border-purple-200/50 placeholder:text-slate-400 text-slate-900"
+                  className="flex-1 bg-slate-50 border-slate-200 placeholder:text-slate-400 text-slate-900"
                   disabled={loading || !dataLoaded}
                 />
                 <Button
                   onClick={handleSearch}
                   disabled={loading || !dataLoaded}
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 transition-all duration-200"
+                  className="bg-slate-900 hover:bg-slate-800 text-white px-8 transition-all duration-200"
                 >
                   {loading ? (
                     <Spinner className="w-4 h-4" />
@@ -180,13 +171,13 @@ export default function Home() {
           {/* Results */}
           {result && (
             <div className="mt-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
-              <Card className="backdrop-blur-xl bg-white/95 border-purple-200/50 shadow-2xl p-8">
+              <Card className="bg-white border-slate-200 shadow-lg p-8">
                 <div className="space-y-6">
                   {/* Rank Badge */}
                   <div className="flex items-center justify-center">
                     <div className="relative">
-                      <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full blur-lg opacity-50" />
-                      <div className="relative bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full w-24 h-24 flex items-center justify-center">
+                      <div className="absolute inset-0 bg-slate-900 rounded-full blur-lg opacity-20" />
+                      <div className="relative bg-slate-900 text-white rounded-full w-24 h-24 flex items-center justify-center">
                         <div className="text-center">
                           <div className="text-sm font-semibold opacity-90">
                             Rank
@@ -201,7 +192,7 @@ export default function Home() {
 
                   {/* Details Grid */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg p-4">
+                    <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
                       <div className="text-xs font-semibold text-slate-600 mb-2">
                         Type
                       </div>
@@ -209,7 +200,7 @@ export default function Home() {
                         {result.type}
                       </div>
                     </div>
-                    <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg p-4">
+                    <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
                       <div className="text-xs font-semibold text-slate-600 mb-2">
                         Last Activity
                       </div>
@@ -220,7 +211,7 @@ export default function Home() {
                   </div>
 
                   {/* Address */}
-                  <div className="bg-slate-50 rounded-lg p-4">
+                  <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
                     <div className="text-xs font-semibold text-slate-600 mb-2">
                       Address
                     </div>
@@ -257,14 +248,14 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-purple-100/50 bg-white/50 backdrop-blur-sm">
+      <footer className="border-t border-slate-200 bg-white">
         <div className="container py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* About */}
             <div>
               <h3 className="font-bold text-slate-900 mb-3">About</h3>
               <p className="text-sm text-slate-600">
-                Ritual Agent Rank Search provides instant access to agent
+                Ritual Agent Checker provides instant access to agent
                 deployment rankings on the Ritual network. Built to help you
                 track your agent's position.
               </p>
@@ -278,7 +269,7 @@ export default function Home() {
                   href="https://twitter.com/ramx_ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-purple-600 hover:text-purple-700 transition-colors"
+                  className="flex items-center gap-2 text-sm text-slate-700 hover:text-slate-900 transition-colors"
                 >
                   <Twitter className="w-4 h-4" />
                   @ramx_ai
@@ -287,7 +278,7 @@ export default function Home() {
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-purple-600 hover:text-purple-700 transition-colors"
+                  className="flex items-center gap-2 text-sm text-slate-700 hover:text-slate-900 transition-colors"
                 >
                   <Github className="w-4 h-4" />
                   GitHub
@@ -301,7 +292,7 @@ export default function Home() {
               <p className="text-sm text-slate-600 mb-3">
                 Like this tool? Support development:
               </p>
-              <div className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg p-3">
+              <div className="bg-slate-50 rounded-lg p-3 border border-slate-200">
                 <p className="text-xs font-mono text-slate-700 break-all">
                   0x89A90a333092DEbca4BD664Cd9A000F61f701744
                 </p>
@@ -314,7 +305,7 @@ export default function Home() {
                       "0x89A90a333092DEbca4BD664Cd9A000F61f701744"
                     )
                   }
-                  className="mt-2 w-full bg-white text-purple-600 py-1 rounded text-xs font-semibold hover:bg-slate-50 transition-colors"
+                  className="mt-2 w-full bg-white text-slate-700 py-1 rounded text-xs font-semibold hover:bg-slate-100 transition-colors border border-slate-200"
                 >
                   Copy Address
                 </button>
@@ -322,20 +313,20 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="border-t border-purple-100/50 mt-8 pt-8 text-center text-sm text-slate-600">
+          <div className="border-t border-slate-200 mt-8 pt-8 text-center text-sm text-slate-600">
             <p>
-              Built with ❤️ by{" "}
+              Built by{" "}
               <a
                 href="https://twitter.com/ramx_ai"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-600 hover:text-purple-700 font-semibold"
+                className="text-slate-900 hover:text-slate-700 font-semibold"
               >
                 @ramx_ai
               </a>
             </p>
             <p className="mt-2 text-xs">
-              {allAgents.length > 0 ? `${allAgents.length} agents indexed • No API calls after load` : "Loading agents..."}
+              {allAgents.length > 0 ? `${allAgents.length} agents indexed` : "Loading agents..."}
             </p>
           </div>
         </div>
