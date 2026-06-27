@@ -18,39 +18,19 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AgentResult | null>(null);
   const [allAgents, setAllAgents] = useState<AgentResult[]>([]);
+  const [dataLoaded, setDataLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Load all agents on component mount
+  // Load all agents data from local JSON file on component mount
   useEffect(() => {
     const loadAgents = async () => {
       try {
-        const response = await fetch(
-          "https://explorer.ritualfoundation.org/api/agents/cache"
-        );
-        const data = await response.json();
-
-        const agents: AgentResult[] = [
-          ...data.persistent.map(
-            (a: {
-              address: string;
-              info: { lastHeartbeatBlock?: number };
-            }) => ({
-              address: a.address,
-              block: a.info.lastHeartbeatBlock || 0,
-              type: "persistent" as const,
-            })
-          ),
-          ...data.sovereign.map(
-            (a: { address: string; lastActivityBlock?: number }) => ({
-              address: a.address,
-              block: a.lastActivityBlock || 0,
-              type: "sovereign" as const,
-            })
-          ),
-        ];
-
-        agents.sort((a, b) => a.block - b.block);
+        const response = await fetch("/agents-data.json");
+        if (!response.ok) throw new Error("Failed to load agents data");
+        const agents: AgentResult[] = await response.json();
         setAllAgents(agents);
+        setDataLoaded(true);
+        toast.success(`Loaded ${agents.length} agents`);
       } catch (error) {
         console.error("Failed to load agents:", error);
         toast.error("Failed to load agent data");
@@ -66,6 +46,11 @@ export default function Home() {
       return;
     }
 
+    if (!dataLoaded) {
+      toast.error("Agent data is still loading...");
+      return;
+    }
+
     setLoading(true);
     setResult(null);
 
@@ -77,12 +62,8 @@ export default function Home() {
       );
 
       if (found) {
-        const rank = allAgents.indexOf(found) + 1;
-        setResult({
-          ...found,
-          rank,
-        });
-        toast.success(`Agent found! Rank: #${rank}`);
+        setResult(found);
+        toast.success(`Agent found! Rank: #${found.rank}`);
       } else {
         toast.error("Agent not found in the registry");
         setResult(null);
@@ -161,11 +142,10 @@ export default function Home() {
               Find Your Agent Rank
             </h2>
             <p className="text-lg text-slate-600 mb-2">
-              Discover where your Ritual agent ranks among thousands deployed on
-              the network
+              Discover where your Ritual agent ranks among {allAgents.length.toLocaleString()} deployed agents
             </p>
             <p className="text-sm text-slate-500">
-              Search by address to get instant deployment ranking and details
+              {dataLoaded ? "✓ Data loaded locally" : "Loading agent data..."}
             </p>
           </div>
 
@@ -180,11 +160,11 @@ export default function Home() {
                   onChange={(e) => setSearchInput(e.target.value)}
                   onKeyPress={handleKeyPress}
                   className="flex-1 bg-slate-50 border-purple-200/50 placeholder:text-slate-400 text-slate-900"
-                  disabled={loading}
+                  disabled={loading || !dataLoaded}
                 />
                 <Button
                   onClick={handleSearch}
-                  disabled={loading}
+                  disabled={loading || !dataLoaded}
                   className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 transition-all duration-200"
                 >
                   {loading ? (
@@ -355,7 +335,7 @@ export default function Home() {
               </a>
             </p>
             <p className="mt-2 text-xs">
-              Data sourced from Ritual Foundation Explorer
+              {allAgents.length > 0 ? `${allAgents.length} agents indexed • No API calls after load` : "Loading agents..."}
             </p>
           </div>
         </div>
